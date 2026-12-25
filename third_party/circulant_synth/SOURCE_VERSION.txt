@@ -1,0 +1,5 @@
+repository=external/circulant_synth_official
+commit=73ff05008ae1d9445a69bc792653726cdccdca5b
+status:
+ M code/matrix.h
+?? code/matrix.h.before_compat_fix

@@ -1,0 +1,26 @@
+--- matrix.h.before_compat_fix
++++ matrix.h
+@@ -73,6 +73,12 @@
+   bool can_depthone() const;
+ };
+ 
++// libstdc++ versions shipped with older server compilers do not implement
++// C++20 <format>.  The synthesis code used by sf24_seed_cli does not need this
++// display-only specialization, so define it only when the library advertises
++// format support.  This keeps the algorithm identical while making the helper
++// portable to GCC 10/11-era servers.
++#if defined(__cpp_lib_format) && __cpp_lib_format >= 201907L
+ template <>
+ struct std::formatter<Mat> {
+   constexpr auto parse(std::format_parse_context &ctx) { return ctx.begin(); }
+@@ -89,9 +95,10 @@
+     return ctx.out();
+   }
+ };
++#endif
+ 
+ typedef struct {
+   int src;
+   int dst;
+   int type;  // 0: row; 1: col.
+-} Op;+} Op;
