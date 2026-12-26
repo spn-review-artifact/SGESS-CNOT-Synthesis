@@ -29,3 +29,5 @@ The retained circuit witnesses demonstrate feasible circuits. The CNF instances 
 ## License
 
 Third-party source retains its original license. A license has not yet been assigned to the authors' own project code. See `LICENSE-NOTICE.md`.
+
+Circuit and matrix hashes are checked against their original bytes, allowing LF and CRLF line-ending variants. The repository disables automatic line-ending conversion so that SHA256SUMS.txt remains stable across Git checkouts.
