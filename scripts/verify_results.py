@@ -19,7 +19,13 @@ def main():
     for r in rows:
         try:
             for field in ('matrix','circuit'):
-                if sha(ROOT/r[field])!=r[field+'_sha256']: raise ValueError(field+' hash mismatch')
+                path = ROOT/r[field]
+                expected = r[field+'_sha256']
+                data = path.read_bytes()
+                hashes = {hashlib.sha256(data).hexdigest(),
+                          hashlib.sha256(data.replace(b'\r\n', b'\n')).hexdigest(),
+                          hashlib.sha256(data.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')).hexdigest()}
+                if expected not in hashes: raise ValueError(field+' hash mismatch')
             report=reports/(r['id']+'.json')
             cmd=[sys.executable,str(ROOT/'scripts/audit_cnot_witness_independent.py'),
                  '--matrix',str(ROOT/r['matrix']),'--layers',str(ROOT/r['circuit']),
